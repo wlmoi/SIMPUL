@@ -14,11 +14,11 @@ iSeeDesignITB · Institut Teknologi Bandung · SI Bridges Indonesia 2026
 
 Lima klip berdurasi 30 detik. Video 04 di PPTX terpotong sehingga hanya sekitar 2,6 detik yang bisa ditampilkan. Perbandingan 71% di slide 5 berlaku untuk satu skenario simulasi. Lihat [laporan KR260](FPGA/KR260_MeshGraphNet/IMPLEMENTATION_STATUS.md) untuk batas uji perangkat.
 
-[Tim](#about-the-creators) · [AMD FPGA](#amd-fpga-chip-design) · [Demo web](https://simpul-interactive.vercel.app/) · [Panduan API](docs/API_REFERENCE.md) · [Rekap Bu Irani](docs/SI_BRIDGES_BU_IRANI_RECAP.md) · [Panduan kontributor](AGENTS.md)
+[Tim](#about-the-creators) · [AMD FPGA](#amd-fpga-chip-design) · [Demo web](https://simpul-traffic-monitoring.vercel.app/) · [Panduan API](docs/API_REFERENCE.md) · [Rekap Bu Irani](docs/SI_BRIDGES_BU_IRANI_RECAP.md) · [Panduan kontributor](AGENTS.md)
 
 ## Lab Fatmawati
 
-[Prototipe Fatmawati](https://simpul-interactive.vercel.app/#overview) menguji penataan ruang jemput secara terpisah dari simulasi banjir Jakarta.
+[Prototipe Fatmawati](https://simpul-traffic-monitoring.vercel.app/#overview) menguji penataan ruang jemput secara terpisah dari simulasi banjir Jakarta.
 
 ![Simulasi sintetis di MRT Fatmawati. A0 memperlihatkan penjemput di lajur, A1 menguji ruang jemput khusus, dan A2 menguji durasi berhenti sebelum evaluasi manusia.](docs/simpul-demo.gif)
 
