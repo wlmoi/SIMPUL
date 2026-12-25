@@ -85,6 +85,7 @@ def refresh_pwa_cache_manifest(files: list[Path]) -> None:
     if gsap_local.is_file():
         assets.append('./assets/vendor/gsap.min.js')
     assets.extend('./' + p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'assets/vendor/leaflet').rglob('*')) if p.is_file())
+    assets.extend('./' + p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'assets/jakarta').glob('*')) if p.suffix in {'.html','.css','.js','.jpg','.jpeg'})
     digest = hashlib.sha256()
     for name in assets:
         path = ROOT / name.removeprefix('./')

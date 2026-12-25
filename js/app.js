@@ -541,7 +541,12 @@ window.addEventListener('keydown',e=>{
     e.preventDefault();handleAction('select-equipment',document.activeElement);
   }
 });
-subscribe(render);render();manageMonitorPolling();
+// Keep file demos and existing lab deep links on the original router.
+if (!location.hash && location.pathname === '/' && /^https?:$/.test(location.protocol)) {
+  location.replace('./assets/jakarta/index.html');
+} else {
+  subscribe(render);render();manageMonitorPolling();
+}
 installCustomSelects();
 installDomI18n();
 // PWA service worker, best-effort. HTTPS or localhost required.

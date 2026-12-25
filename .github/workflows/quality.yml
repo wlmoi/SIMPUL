@@ -25,6 +25,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify frontend modules and standalone output
         run: npm run verify
+      - name: Audit public website and play all six presentation clips
+        run: |
+          npm run build
+          SIMPUL_TEST_CHROME="$(command -v google-chrome)" python -m pytest -q tests/test_jakarta_pitch.py
       - name: Verify backend API and schema contracts
         run: python -m pytest -q tests
       - name: Check new frontend render entrypoints
