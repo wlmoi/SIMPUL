@@ -1,42 +1,43 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SIMPUL Jakarta | Dari simpang ke jaringan</title>
-<link rel="stylesheet" href="pitch.css"><script src="pitch.js" defer></script></head>
-<body><header><nav><strong>◉ SIMPUL</strong><a href="#video">6 video</a><a href="#bukti">Hasil uji</a><a href="#sumber">Sumber</a><a href="/#overview">Lab Fatmawati ↗</a></nav></header>
-<main><section class="split hero"><div><small>JAKARTA &nbsp; / &nbsp; SI BRIDGES 2026</small>
+<title>SIMPUL Jakarta — Dari simpang ke jaringan</title>
+<link rel="stylesheet" href="pitch.css"><link rel="stylesheet" href="crew.css"><script type="module" src="crew.js"></script><script src="pitch.js" defer></script></head>
+<body><header><nav><strong>◉ SIMPUL</strong><a href="#video">6 video</a><a href="#bukti">Hasil uji</a><a href="#sumber">Sumber</a><a href="#tim">Tim</a><a href="/#overview">Lab Fatmawati ↗</a></nav></header>
+<main><section class="split hero"><div><small>JAKARTA — SI BRIDGES 2026</small>
 <h1>Beri tahu pengemudi <em>sebelum belokan terakhir.</em></h1>
 <p>Di Pluit, satu ruas yang tergenang bisa membuat antrean menjalar ke simpang lain. SIMPUL mengusulkan cara agar pengelola lampu adaptif Jakarta (ITCS) dapat melihat gangguan di hilir dan memberi pilihan rute lebih awal.</p>
 <a class="cta" href="#video">Bandingkan enam simulasi ↓</a></div>
-<figure><img src="pluit.jpeg" alt="Peta jaringan simulasi Pluit dengan gangguan di Jalan Muara Baru"><figcaption>Pluit · 101 simpang, 348 ruas, 62 sinyal. Cuplikan simulator tim di atas peta © OpenStreetMap contributors.</figcaption></figure></section>
-<section><small>01 / CARA KERJA</small><h2>Dari laporan banjir ke papan informasi</h2>
+<figure><img src="pluit.jpeg" alt="Peta jaringan simulasi Pluit dengan gangguan di Jalan Muara Baru"><figcaption>Pluit — 101 simpang, 348 ruas, 62 sinyal. Cuplikan simulator tim di atas peta © OpenStreetMap contributors.</figcaption></figure></section>
+<section><small>01  CARA KERJA</small><h2>Dari laporan banjir ke papan informasi</h2>
 <p>Dalam rancangan ini, operator memeriksa laporan penutupan dan hitungan kendaraan dari detektor ITCS. Model graf menghubungkan simpang melalui ruas dan gerakan belok. Setiap 15 detik, model mengusulkan satu dari delapan kombinasi dua fase dan empat mode.</p>
 <div class="split"><div><h3>Pilih kondisi untuk mencoba rancangan</h3>
 <div id="modes"><button aria-pressed="false">Normal</button><button aria-pressed="false">Antrean koridor</button><button aria-pressed="true">Banjir</button><button aria-pressed="false">Halte padat</button></div>
-<p id="reason"></p></div><div class="sign" aria-live="polite"><small id="mode"></small><strong id="message"></strong><span>Contoh VMS · menunggu persetujuan operator</span></div></div>
+<p id="reason"></p></div><div class="sign" aria-live="polite"><small id="mode"></small><strong id="message"></strong><span>Contoh VMS — menunggu persetujuan operator</span></div></div>
 <details><summary>Siapa yang dapat membatalkan usulan?</summary><p>Pengawas berbasis aturan memeriksa konflik fase, durasi hijau 12–75 detik, waktu pengosongan 4 detik dan penahanan minimal 45 detik. ITCS dan Dishub tetap memegang kendali. Operator harus memverifikasi lokasi, jalur alternatif dan izin tayang. Bila data kedaluwarsa, pertahankan pengaturan ITCS dan tahan pesan baru. Situs ini tidak mengendalikan lampu atau rambu.</p></details></section>
-<section id="video"><small>02 / TANAH ABANG · SIMULASI 3D</small><h2>Satu simpang, enam kondisi</h2>
+<section id="video"><small>02  TANAH ABANG — SIMULASI 3D</small><h2>Satu simpang, enam kondisi</h2>
 <p>Bandingkan tiga pendekatan saat jam sibuk sore dengan permintaan yang sama. Perhatikan antrean di belakang genangan dan kendaraan yang berhasil melewati simpang. Putar satu video atau satu baris sekaligus.</p>
 <article><div class="bar"><h3>Jalan kering</h3><button class="play">Putar ketiganya</button></div><div class="grid"><figure><video controls muted playsinline preload="none" poster="1.jpg" src="1.mp4" aria-label="Jalan kering, Tanpa teknologi"></video><figcaption><b>01 &nbsp; Tanpa teknologi</b><br>Antrean menutup simpang. <a href="1.mp4">Buka MP4 ↗</a></figcaption></figure><figure><video controls muted playsinline preload="none" poster="2.jpg" src="2.mp4" aria-label="Jalan kering, ITCS"></video><figcaption><b>02 &nbsp; ITCS</b><br>Lampu menyesuaikan arus lokal. <a href="2.mp4">Buka MP4 ↗</a></figcaption></figure><figure><video controls muted playsinline preload="none" poster="3.jpg" src="3.mp4" aria-label="Jalan kering, ITCS + SIMPUL"></video><figcaption><b>03 &nbsp; ITCS + SIMPUL</b><br>Sistem mempertimbangkan ruas sekitar. <a href="3.mp4">Buka MP4 ↗</a></figcaption></figure></div></article><article><div class="bar"><h3>Jalan tergenang</h3><button class="play">Putar ketiganya</button></div><div class="grid"><figure><video controls muted playsinline preload="none" poster="4.jpg" src="4.mp4" aria-label="Jalan tergenang, Tanpa teknologi"></video><figcaption><b>04 &nbsp; Tanpa teknologi</b><br>Cuplikan 2,6 detik. Sumber terpotong. <a href="4.mp4">Buka MP4 ↗</a></figcaption></figure><figure><video controls muted playsinline preload="none" poster="5.jpg" src="5.mp4" aria-label="Jalan tergenang, ITCS"></video><figcaption><b>05 &nbsp; ITCS</b><br>Lampu masih melayani arah tergenang. <a href="5.mp4">Buka MP4 ↗</a></figcaption></figure><figure><video controls muted playsinline preload="none" poster="6.jpg" src="6.mp4" aria-label="Jalan tergenang, ITCS + SIMPUL"></video><figcaption><b>06 &nbsp; ITCS + SIMPUL</b><br>Rambu menyarankan pengalihan. <a href="6.mp4">Buka MP4 ↗</a></figcaption></figure></div></article>
 <p role="status"></p><p class="note">Slide 5 melaporkan 71% lebih banyak kendaraan lewat pada satu skenario banjir dibanding ITCS. Angka ini berasal dari simulasi tim di satu simpang. Video hanya mengilustrasikan skenario dan tidak membuktikan dampak di seluruh Jakarta.</p></section>
-<section id="bukti"><small>03 / BUKTI DAN BATASAN</small><h2>Antrean lebih jarang meluas. Perjalanan paling lambat masih perlu diperbaiki.</h2>
+<section id="bukti"><small>03  BUKTI DAN BATASAN</small><h2>Antrean lebih jarang meluas. Perjalanan paling lambat masih perlu diperbaiki.</h2>
 <p>Tim melatih model MAPPO pada 36 kombinasi di Pluit, Cilandak dan Tanah Abang, mencakup tiga periode dan empat kondisi gangguan. Model dengan 148.490 parameter memakai dua lapisan pertukaran informasi antarsimpang untuk memprakirakan permintaan dan memilih tindakan.</p>
-<table><caption>Perubahan relatif dalam simulasi tim · Draft 5, slide 6</caption><thead><tr><th>Indikator</th><th>vs waktu tetap</th><th>vs max-pressure</th></tr></thead><tbody>
+<table><caption>Perubahan relatif dalam simulasi tim — Draft 5, slide 6</caption><thead><tr><th>Indikator</th><th>vs waktu tetap</th><th>vs max-pressure</th></tr></thead><tbody>
 <tr><td>Tundaan rata-rata</td><td>−6,95%</td><td>0,00%</td></tr><tr><td>Tundaan persentil ke-95</td><td>−5,82%</td><td>+3,50%</td></tr><tr><td>Kendaraan yang lewat</td><td>+1,69%</td><td>+0,66%</td></tr><tr><td>Antrean meluas ke hulu</td><td>−9,75%</td><td>−7,14%</td></tr></tbody></table>
 <p>Max-pressure menyesuaikan lampu berdasarkan tekanan antrean. Dibanding metode ini, rata-rata tundaan sama dan tundaan pada persentil ke-95 memburuk. Angka 71% di atas memakai pembanding dan skenario yang berbeda.</p>
 <div class="split"><img src="kr260.jpeg" alt="Papan AMD Kria KR260 dari slide 7"><div><h3>AMD FPGA Chip Design</h3><p>Uji akselerator KR260 mencatat 16.944 siklus pada 100 MHz, setara 169,44 µs per inferensi. Estimasi Vivado sekitar 0,4 W hanya mencakup chip. Proyeksi 0,51 ms untuk 321 simpang mengasumsikan tiga graf berkapasitas 128 simpang. Simpul perbatasan yang harus disalin bisa memerlukan graf keempat.</p></div></div></section>
-<section><small>04 / PILOT PLUIT</small><h2>Uji satu koridor sebelum membeli papan baru.</h2>
+<section><small>04  PILOT PLUIT</small><h2>Uji satu koridor sebelum membeli papan baru.</h2>
 <p>Mulai dengan data detektor baca-saja, satu pendamping Dishub dan satu koridor untuk pemutaran ulang. Periksa apakah VMS yang ada berada sebelum titik belok aman. Minta operator menguji pesan, menentukan kapan pesan dicabut dan menyepakati alur eskalasi dengan pengelola kanal pengaduan.</p>
 <details open><summary>Rencana lima bulan dan kebutuhan investasi</summary><p>Desember 2026 untuk menguji pengalihan dinamis di SUMO. Januari untuk pengujian perangkat. Februari untuk menyusun pesan bersama Dishub. Maret untuk memutar ulang data jika izin tersedia. Target presentasi pilot 24 April 2027. Jadwal ini berasal dari pitch dan bergantung pada akses data.</p><p>Asumsi tahun pertama sekitar Rp1,86 miliar mencakup Rp1,05 miliar untuk 70 papan, Rp500 juta untuk integrasi dan pelatihan, Rp294 juta untuk operasional serta Rp11,5 juta untuk dua papan KR260. Bandingkan dengan biaya integrasi VMS yang tersedia sebelum pengadaan. Penghematan belum terukur.</p></details></section>
-<section id="sumber"><small>05 / RUJUKAN</small><h2>Telusuri sumber</h2><p>Grafik, enam video dan hasil simulasi berasal dari SIMPUL Pitch Draft 5, slide 2–11, iSeeDesignITB. Rujukan berikut menjelaskan konteks Jakarta, metode dan perangkat. Belum ada validasi lapangan dari Dishub.</p>
-<div class="refs"><a href="https://m.beritajakarta.id/read/145079/sistem-itcs-perbaiki-peringkat-kemacetan-di-jakarta" target="_blank" rel="noopener noreferrer">ITCS Jakarta · Berita Jakarta ↗</a>
-<a href="https://pantaubanjir.jakarta.go.id/" target="_blank" rel="noopener noreferrer">Pantau Banjir · BPBD ↗</a>
-<a href="https://www.jakarta.go.id/index.php/pantau-banjir" target="_blank" rel="noopener noreferrer">Peta dan data air · Pemprov DKI ↗</a>
-<a href="https://crm.jakarta.go.id/kanal-pengaduan" target="_blank" rel="noopener noreferrer">Kanal pengaduan · CRM ↗</a>
-<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Peta · OpenStreetMap ↗</a>
-<a href="https://openreview.net/pdf/25e22a812f559c7389d64412f32a87195fb7acbb.pdf" target="_blank" rel="noopener noreferrer">MeshGraphNets · Pfaff dkk. ↗</a>
-<a href="https://arxiv.org/abs/2411.17164" target="_blank" rel="noopener noreferrer">X-MeshGraphNet · NVIDIA ↗</a>
-<a href="https://arxiv.org/abs/2103.01955" target="_blank" rel="noopener noreferrer">MAPPO · Yu dkk. ↗</a>
-<a href="https://sumo.dlr.de/userdoc/Demand/Automatic_Routing.html" target="_blank" rel="noopener noreferrer">Pengalihan rute · SUMO ↗</a>
-<a href="https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html" target="_blank" rel="noopener noreferrer">Kria KR260 · AMD ↗</a>
-<a href="https://github.com/wlmoi/SIMPUL/blob/main/FPGA/KR260_MeshGraphNet/IMPLEMENTATION_STATUS.md" target="_blank" rel="noopener noreferrer">Hasil uji FPGA · iSeeDesignITB ↗</a></div></section></main>
-<footer>iSeeDesignITB · Institut Teknologi Bandung &nbsp; <a href="/#creators">Tim SIMPUL ↗</a></footer></body></html>
+<section id="tim" aria-label="Tim SIMPUL"><a href="/#creators">Tim SIMPUL ↗</a></section>
+<section id="sumber"><small>06  RUJUKAN</small><h2>Telusuri sumber</h2><p>Grafik, enam video dan hasil simulasi berasal dari SIMPUL Pitch Draft 5, slide 2–11, iSeeDesignITB. Rujukan berikut menjelaskan konteks Jakarta, metode dan perangkat. Belum ada validasi lapangan dari Dishub.</p>
+<div class="refs"><a href="https://m.beritajakarta.id/read/145079/sistem-itcs-perbaiki-peringkat-kemacetan-di-jakarta" target="_blank" rel="noopener noreferrer">ITCS Jakarta — Berita Jakarta ↗</a>
+<a href="https://pantaubanjir.jakarta.go.id/" target="_blank" rel="noopener noreferrer">Pantau Banjir — BPBD ↗</a>
+<a href="https://www.jakarta.go.id/index.php/pantau-banjir" target="_blank" rel="noopener noreferrer">Peta dan data air — Pemprov DKI ↗</a>
+<a href="https://crm.jakarta.go.id/kanal-pengaduan" target="_blank" rel="noopener noreferrer">Kanal pengaduan — CRM ↗</a>
+<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">Peta — OpenStreetMap ↗</a>
+<a href="https://openreview.net/pdf/25e22a812f559c7389d64412f32a87195fb7acbb.pdf" target="_blank" rel="noopener noreferrer">MeshGraphNets — Pfaff dkk. ↗</a>
+<a href="https://arxiv.org/abs/2411.17164" target="_blank" rel="noopener noreferrer">X-MeshGraphNet — NVIDIA ↗</a>
+<a href="https://arxiv.org/abs/2103.01955" target="_blank" rel="noopener noreferrer">MAPPO — Yu dkk. ↗</a>
+<a href="https://sumo.dlr.de/userdoc/Demand/Automatic_Routing.html" target="_blank" rel="noopener noreferrer">Pengalihan rute — SUMO ↗</a>
+<a href="https://www.amd.com/en/products/system-on-modules/kria/k26/kr260-robotics-starter-kit.html" target="_blank" rel="noopener noreferrer">Kria KR260 — AMD ↗</a>
+<a href="https://github.com/wlmoi/SIMPUL/blob/main/FPGA/KR260_MeshGraphNet/IMPLEMENTATION_STATUS.md" target="_blank" rel="noopener noreferrer">Hasil uji FPGA — iSeeDesignITB ↗</a></div></section></main>
+<footer>iSeeDesignITB — Institut Teknologi Bandung &nbsp; <a href="/#creators">Tim SIMPUL ↗</a></footer></body></html>

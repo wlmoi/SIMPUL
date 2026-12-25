@@ -3,7 +3,7 @@
 Browser runtime in this environment blocks localhost navigation. set_content plus
 mocked fetch verifies the UI wiring without claiming external service availability.
 """
-import asyncio,shutil
+import asyncio,shutil,re
 from pathlib import Path
 from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parent.parent
@@ -56,7 +56,7 @@ async def main():
   await page.locator('[data-action="fetch-nearby"]').click()
   await page.locator('text=Halte contoh (data mock)').wait_for()
   await page.locator('[data-action="fetch-traffic"]').click()
-  await page.locator('text=22 km/j').wait_for()
+  await page.get_by_text(re.compile(r'22 km per (jam|hour)')).first.wait_for()
   await page.screenshot(path=str(ROOT/'docs'/'context_desktop.png'),full_page=True)
   # Manual observation, monitoring and sync pages were removed: the CCTV AI automates input.
   if errors:raise AssertionError(errors)

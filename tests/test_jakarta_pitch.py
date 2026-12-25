@@ -29,6 +29,18 @@ def test_jakarta_entry_and_streaming():
         page.goto('http://testserver/', wait_until='commit')
         page.wait_for_url('**/assets/jakarta/index.html')
         assert page.locator('video').count() == 6
+        page.locator('a[href="#tim"]').click()
+        assert page.locator('.crew-person').count() == 5
+        assert page.locator('.crew-links a[href*="linkedin.com"]').count() == 1
+        assert not set('·/|;').intersection(page.locator('body').inner_text())
+        page.locator('.crew input').check()
+        motion = page.locator('.crew-east,.crew-south,.crew-red,.crew-amber,.crew-green')
+        assert motion.count() == 7
+        assert motion.evaluate_all("els => els.every(el => getComputedStyle(el).animationPlayState === 'paused')")
+        page.emulate_media(reduced_motion='reduce')
+        assert motion.evaluate_all("els => els.every(el => getComputedStyle(el).animationName === 'none')")
+        page.set_viewport_size({'width': 375, 'height': 812})
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.get_by_text('Lab Fatmawati', exact=False).first.click()
         page.wait_for_selector('.mc-hero')
         browser.close()

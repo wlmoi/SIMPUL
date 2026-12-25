@@ -1,0 +1,64 @@
+/* A two-phase intersection. Vehicles wait behind the crossing until their phase. */
+.crew{--ink:#121420;--lemon:#ffdf13;container-type:inline-size;background:var(--ink);color:var(--ink);font:16px/1.45 system-ui,sans-serif;overflow:hidden;border-radius:18px;margin-bottom:24px}
+.crew *{box-sizing:border-box}
+.crew-banner{display:grid;grid-template-columns:55% 45%;align-items:center;background:radial-gradient(#1112 1px,transparent 1.5px) 0 0/7px 7px,var(--lemon);position:relative;overflow:hidden}
+.crew-copy{padding:3.5cqw;position:relative;z-index:1}
+.crew-copy>span{display:inline-block;background:var(--ink);color:white;transform:rotate(-3deg);letter-spacing:.13em;font:bold 12px/1.4 system-ui;padding:6px 12px}
+.crew .crew-copy h2{font:italic 1000 6.3cqw/1 system-ui;letter-spacing:-.075em;color:var(--ink);margin:20px 0 12px}
+.crew .crew-copy p{color:var(--ink);font-size:clamp(15px,1.65cqw,19px);font-weight:520;line-height:1.45;max-width:42ch;margin:0 0 14px}
+.crew-copy label{display:inline-flex;align-items:center;gap:7px;font:bold 13px system-ui;cursor:pointer}
+.crew-copy input{margin:0;width:17px;height:17px;accent-color:var(--ink)}
+.crew .crew-road{width:100%;height:auto;display:block;overflow:visible;clip-path:polygon(9% -50%,100% -50%,100% 150%,0 150%);transform:scale(1.03)}
+.crew-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px;gap:6px}
+.crew-person{--accent:#ff5454;display:flex;flex-direction:column;min-width:0;padding:20px 14px 16px;background:#fffef7;border-top:6px solid var(--accent);transition:transform .28s ease,background .28s ease}
+.crew-person:nth-child(2),.crew-person:nth-child(4){--accent:#ffda00}
+.crew-person:nth-child(3),.crew-person:nth-child(5){--accent:#28db94}
+.crew-person:is(:hover,:focus-within){transform:translateY(-5px);background:#fff8cd}
+.crew-portrait{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.crew-portrait span{font:italic 950 clamp(21px,3.1cqw,38px)/1 system-ui;letter-spacing:-.08em}
+.crew .crew-portrait img{width:clamp(68px,8cqw,94px);height:auto;aspect-ratio:1;object-fit:cover;border:3px solid #121420;border-radius:50%;box-shadow:4px 4px var(--accent)}
+.crew .crew-person h3{font:800 clamp(17px,1.8cqw,22px)/1.12 system-ui;letter-spacing:-.04em;margin:18px 0 10px;min-height:3.36em;color:var(--ink);overflow-wrap:anywhere}
+.crew-person strong{color:#184887;font:bold 14px/1.35 system-ui}
+.crew .crew-person p{font:14px/1.45 system-ui;color:#384557;margin:6px 0 22px}
+.crew-links{margin-top:auto;display:flex;gap:9px;flex-wrap:wrap}
+.crew .crew-links a{color:#102142;font:bold 13px system-ui;text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.crew .crew-links a:hover{color:#07569d}
+.crew .crew-links a:focus-visible{outline:3px solid #116ac5;outline-offset:3px}
+.crew-east{animation:crew-east 10s linear infinite}
+.crew-south{animation:crew-south 10s linear infinite}
+.crew-red{animation:crew-red 10s linear infinite}
+.crew-amber{animation:crew-amber 10s linear infinite}
+.crew-green{animation:crew-green 10s linear infinite}
+@keyframes crew-east{0%,49%{transform:translateX(99px)}54%{transform:translateX(116px)}76%{opacity:1}77%{transform:translateX(510px);opacity:0}78%{transform:translateX(-80px);opacity:0}79%{opacity:1}92%,100%{transform:translateX(99px)}}
+@keyframes crew-south{0%{transform:translateX(35px)}5%{transform:translateX(50px)}28%{opacity:1}29%{transform:translateX(340px);opacity:0}30%{transform:translateX(-70px);opacity:0}31%{opacity:1}45%,100%{transform:translateX(35px)}}
+@keyframes crew-red{0%,46%,99%,100%{opacity:1}49%,96%{opacity:.18}}
+@keyframes crew-green{0%,47%,86%,100%{opacity:.18}50%,83%{opacity:1}}
+@keyframes crew-amber{0%,83%,98%,100%{opacity:.18}86%,95%{opacity:1}}
+.crew:has(input:checked) .crew-road *{animation-play-state:paused}
+@container (max-width:950px){
+ .crew-list{grid-template-columns:repeat(6,1fr)}
+ .crew-person{grid-column:span 2}
+ .crew-person:nth-child(n+4){grid-column:span 3}
+ .crew .crew-person h3{min-height:2.24em}
+}
+@container (max-width:650px){
+ .crew-banner{display:block}
+ .crew-copy{padding:26px 22px 0}
+ .crew .crew-copy h2{font-size:11cqw}
+ .crew .crew-road{width:83%;margin:0 auto;overflow:hidden;clip-path:none;transform:none}
+ .crew-list{display:flex;flex-direction:column;padding:9px}
+ .crew-person{display:grid;grid-template-columns:72px 1fr;column-gap:14px;padding:16px 12px}
+ .crew-portrait{grid-row:1/5;display:block}
+ .crew-portrait span{display:block;margin-top:12px;text-align:center}
+ .crew .crew-person h3{min-height:0;margin:0 0 6px}
+ .crew .crew-person p{margin:3px 0 5px}
+ .crew-links{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){
+ .crew .crew-road *{animation:none}
+ .crew .crew-person{transition:none;transform:none}
+ .crew-copy label{display:none}
+ .crew-east{transform:translateX(99px)}
+ .crew-south{transform:translateX(130px)}
+ .crew-green,.crew-amber{opacity:.18}
+}

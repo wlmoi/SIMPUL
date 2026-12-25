@@ -85,7 +85,7 @@ def refresh_pwa_cache_manifest(files: list[Path]) -> None:
     if gsap_local.is_file():
         assets.append('./assets/vendor/gsap.min.js')
     assets.extend('./' + p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'assets/vendor/leaflet').rglob('*')) if p.is_file())
-    assets.extend('./' + p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'assets/jakarta').glob('*')) if p.suffix in {'.html','.css','.js','.jpg','.jpeg'})
+    assets.extend('./' + p.relative_to(ROOT).as_posix() for p in sorted((ROOT/'assets/jakarta').glob('*')) if p.suffix in {'.html','.css','.js','.jpg','.jpeg','.png'})
     digest = hashlib.sha256()
     for name in assets:
         path = ROOT / name.removeprefix('./')
@@ -119,10 +119,17 @@ def build() -> tuple[int, int]:
     js = js.replace('./assets/itb-seal.png', 'data:image/png;base64,' + seal)
     aiera = base64.b64encode((ROOT / 'assets/aiera-foundation.png').read_bytes()).decode()
     js = js.replace('/assets/aiera-foundation.png', 'data:image/png;base64,' + aiera)
+    for avatar in (ROOT/'assets/jakarta').glob('*.*'):
+        if avatar.suffix not in {'.png', '.jpg'} or avatar.stem.isnumeric():
+            continue
+        mime = 'png' if avatar.suffix == '.png' else 'jpeg'
+        src = './assets/jakarta/' + avatar.name
+        js = js.replace(src, f'data:image/{mime};base64,' + base64.b64encode(avatar.read_bytes()).decode())
     refresh_pwa_cache_manifest(modules)
     refresh_modulepreload(modules)
     css = (ROOT / 'styles.css').read_text(encoding='utf-8')
     css = re.sub(r'^@import\s+url\(.*?\);\s*', '', css, count=1)
+    css += '\n' + (ROOT/'assets/jakarta/crew.css').read_text(encoding='utf-8')
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
     html = re.sub(r'\s*<link rel="stylesheet"[^>]+>', '', html)
     html = re.sub(r'\s*<link rel="manifest"[^>]+>', '', html)

@@ -28,6 +28,8 @@
         "js/views/overview.js",
         "assets/jakarta/index.html",
         "assets/jakarta/pitch.css",
+        "assets/jakarta/crew.css",
+        "assets/jakarta/crew.js",
         "assets/jakarta/pitch.js",
         "js/views/creators.js",
         "js/views/intro.js",

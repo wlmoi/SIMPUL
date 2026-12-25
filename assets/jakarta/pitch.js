@@ -1,7 +1,7 @@
 const modes = [
   ['Standard balanced', 'ARUS NORMAL', 'Seimbangkan antrean dari setiap arah.'],
   ['Corridor flush', 'JAGA SIMPANG TETAP KOSONG', 'Koordinasikan fase hijau sepanjang koridor agar antrean tidak menutup simpang sebelumnya.'],
-  ['Disruption bypass', 'MUARA BARU TERGENANG · PILIH RUTE LAIN', 'Keluarkan ruas yang ditutup dari pilihan rute. Beri tahu pengemudi saat mereka masih bisa berbelok.'],
+  ['Disruption bypass', 'MUARA BARU TERGENANG. PILIH RUTE LAIN', 'Keluarkan ruas yang ditutup dari pilihan rute. Beri tahu pengemudi saat mereka masih bisa berbelok.'],
   ['Transit gate', 'BERI RUANG UNTUK BUS', 'Batasi arus masuk sementara agar antrean mobil tidak menutup akses halte.']
 ];
 const buttons = document.querySelectorAll('#modes button');
@@ -15,7 +15,7 @@ buttons.forEach((b,i) => b.onclick = () => selectMode(i));
 selectMode(2);
 
 const statusLine = document.querySelector('[role=status]');
-for (const row of document.querySelectorAll('article')) {
+for (const row of document.querySelectorAll('#video article')) {
   const videos = [...row.querySelectorAll('video')];
   const button = row.querySelector('button');
   const playing = () => videos.some(v => !v.paused);

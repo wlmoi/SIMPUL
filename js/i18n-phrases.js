@@ -1980,5 +1980,7 @@ export const I18N_PHRASES=Object.freeze([
 ["baseline di bawah menghitung data interval yang masuk ke SIMPUL; nantinya terisi otomatis dari deteksi CCTV AI. Selama model AI belum terhubung, interval berasal dari simulasi lalu lintas #D Fatmawati dan diberi label SIMULASI; simulasi dan data AI nyata","the baseline below counts interval data received by SIMPUL; it will be filled automatically from CCTV AI detections. Until the AI model is connected, intervals come from the Fatmawati #D traffic simulation and are labelled SIMULATION; simulation and real AI data are"],
 ["pernah dicampur. Jumlah berhenti per jam adalah normalisasi durasi pengamatan, bukan pengukuran tundaan kendaraan atau bukti sebab-akibat.","ever mixed. Stops per hour are normalised by observation duration; they are not a measurement of vehicle delay or proof of cause and effect."],
 ["# baseline; # follow-up A#. Sumber: simulasi CCTV AI (label SIMULASI); akan diganti otomatis oleh deteksi CCTV AI nyata.","# baseline; # follow-up A#. Source: CCTV AI simulation (labelled SIMULATION); real CCTV AI detections replace it automatically."],
-["# baseline; # follow-up A#. Sumber: data interval CCTV AI.","# baseline; # follow-up A#. Source: CCTV AI interval data."]
+["# baseline; # follow-up A#. Sumber: data interval CCTV AI.","# baseline; # follow-up A#. Source: CCTV AI interval data."],
+["Jeda animasi","Pause animation"],
+["Lima mahasiswa Institut Teknologi Bandung menguji cara membantu pengemudi memilih rute sebelum mencapai titik banjir.","Five students at Institut Teknologi Bandung are testing how to help drivers choose a route before they reach a flooded road."]
 ]);
