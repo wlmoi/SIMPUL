@@ -49,7 +49,7 @@ function syncIntro(){
  const stages=getIntroStages(),stage=stages[introIndex];
  panel.dataset.introStage=String(introIndex);
  panel.classList.toggle('intro-playing',introPlaying);
- panel.querySelector('#intro-count').textContent=`0${introIndex+1} — 04 — ${stage.label.toUpperCase()}`;
+ panel.querySelector('#intro-count').textContent=`0${introIndex+1} 04 ${stage.label.toUpperCase()}`;
  panel.querySelector('#intro-title').textContent=stage.title;
  panel.querySelector('#intro-description').textContent=stage.text;
  const destination=panel.querySelector('#intro-destination');

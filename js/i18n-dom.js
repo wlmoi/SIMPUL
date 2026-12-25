@@ -40,13 +40,13 @@ export function translatePhrase(text,lang=getLanguage()){
 // Apply display typography after translation so phrase keys and stored values stay intact.
 function displayCopy(value,lang){
   const text=translatePhrase(value,lang);
-  if(!/[·|;/]/.test(text) || /https?:\/\/|\/api\/|[\\]\w/.test(text))return text;
+  if(!/[·|;—/]/.test(text) || /https?:\/\/|\/api\/|[\\]\w/.test(text))return text;
   return text.replace(/\bkm\/[jh]\b/gi,lang==='id'?'km per jam':'km per hour')
-    .replace(/\s*[·|]\s*/g,' — ')
+    .replace(/\s*[·|—]\s*/g,' ')
     .replace(/;\s*/g,'. ')
     .replace(/(\d)\s*\/\s*(?=\d)/g,lang==='id'?'$1 dari ':'$1 of ')
     .replace(/(\w)\s*\/\s*(jam|menit|detik|j|h|hr|min|s|hour|day|km|hari|tahun|vehicle|kendaraan)\b/gi,'$1 per $2')
-    .replace(/\s*\/\s*/g,' — ');
+    .replace(/\s*\/\s*/g,' ');
 }
 
 function i18nText(node,lang){

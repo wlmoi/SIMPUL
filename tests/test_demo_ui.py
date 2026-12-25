@@ -39,7 +39,7 @@ def test_guided_demo_controls_and_evidence(width, reduced):
             assert float(result.inner_text()) >= 0
         assert not page.evaluate('document.documentElement.scrollWidth > window.innerWidth')
         page.locator('[data-action="home-demo-replay"]').click()
-        expect(page.locator('[data-demo-count]')).to_have_text('01 of 06 — A0')
+        expect(page.locator('[data-demo-count]')).to_have_text('01 of 06 A0')
         # Full autoplay under reduced motion uses static chapter snapshots.
         if reduced:
             canvas = page.locator('[data-home-canvas]')

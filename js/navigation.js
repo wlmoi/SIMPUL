@@ -66,7 +66,7 @@ export function renderNavigation(active,expanded=''){
     </div>`;
   }).join('');
   const english=getLanguage()==='en';
-  return `<div class="nav-search">${icon('search',16)}<input id="simpul-nav-search" type="search" autocomplete="off" placeholder="${english?'Search pages... (/)':'Cari halaman... (/)' }" aria-label="${english?'Search SIMPUL pages':'Cari halaman SIMPUL'}"/></div>
+  return `<div class="nav-search">${icon('search',16)}<input id="simpul-nav-search" type="search" autocomplete="off" placeholder="${english?'Search pages...':'Cari halaman...' }" aria-label="${english?'Search SIMPUL pages':'Cari halaman SIMPUL'}"/></div>
     <div class="nav-items"><div class="nav-label" data-nav-core-heading>${english?'PRIMARY FLOW':'ALUR UTAMA'}</div><div class="nav-core">${core}</div>
     <div class="nav-label nav-label-secondary" data-nav-tools-heading>${english?'TOOLS':'ALAT'}</div><div class="nav-tools">${tools}</div>
     <!-- Advanced pages live in Pengaturan; they are rendered here only so sidebar search can find them. -->

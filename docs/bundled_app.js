@@ -57,11 +57,11 @@ const INTRO_STAGES={
 const INTRO_STAGE_DEFAULTS=INTRO_STAGES.en;
 function getIntroStages(){return INTRO_STAGES[getLanguage()];}
 function renderIntro(){const stages=getIntroStages(),english=getLanguage()==='en';return `<section class="simpul-intro" aria-labelledby="intro-title" data-intro-stage="0">
- <div class="intro-top"><span class="intro-crest-wrap"><span class="intro-mark"><img src="./assets/simpul-logo.jpg" alt="" width="28" height="28"></span>${english?'SIMPUL TOUR — PROTOTYPE WALKTHROUGH':'KENALI SIMPUL — TUR PROTOTYPE'}</span><button type="button" class="intro-skip" data-action="intro-skip">${english?'Skip intro':'Lewati intro'} ↓</button></div>
- <div class="intro-grid"><div class="intro-copy" aria-live="polite" aria-atomic="true"><div class="intro-count" id="intro-count">01 — 04 — ${stages[0].label.toUpperCase()}</div><h2 id="intro-title">${stages[0].title}</h2><p id="intro-description">${stages[0].text}</p><button class="intro-link" id="intro-destination" data-route="${stages[0].route}">${stages[0].cta} ↗</button></div>
- <div class="intro-scene" aria-hidden="true"><div class="intro-station">MRT<span>FATMAWATI</span></div><div class="intro-road"><i class="intro-vehicle v1"></i><i class="intro-vehicle v2"></i><i class="intro-vehicle v3"></i></div><div class="intro-walk"><i></i><i></i><i></i></div><div class="intro-scan"></div><div class="intro-scene-label">ILUSTRASI ALUR — BUKAN DATA LIVE</div><div class="intro-node n1">01</div><div class="intro-node n2">02</div><div class="intro-node n3">03</div><div class="intro-node n4">04</div></div></div>
+ <div class="intro-top"><span class="intro-crest-wrap"><span class="intro-mark"><img src="./assets/simpul-logo.jpg" alt="" width="28" height="28"></span>${english?'SIMPUL TOUR PROTOTYPE WALKTHROUGH':'KENALI SIMPUL TUR PROTOTYPE'}</span><button type="button" class="intro-skip" data-action="intro-skip">${english?'Skip intro':'Lewati intro'} ↓</button></div>
+ <div class="intro-grid"><div class="intro-copy" aria-live="polite" aria-atomic="true"><div class="intro-count" id="intro-count">01 04 ${stages[0].label.toUpperCase()}</div><h2 id="intro-title">${stages[0].title}</h2><p id="intro-description">${stages[0].text}</p><button class="intro-link" id="intro-destination" data-route="${stages[0].route}">${stages[0].cta} ↗</button></div>
+ <div class="intro-scene" aria-hidden="true"><div class="intro-station">MRT<span>FATMAWATI</span></div><div class="intro-road"><i class="intro-vehicle v1"></i><i class="intro-vehicle v2"></i><i class="intro-vehicle v3"></i></div><div class="intro-walk"><i></i><i></i><i></i></div><div class="intro-scan"></div><div class="intro-scene-label">ILUSTRASI ALUR BUKAN DATA LIVE</div><div class="intro-node n1">01</div><div class="intro-node n2">02</div><div class="intro-node n3">03</div><div class="intro-node n4">04</div></div></div>
  <div class="intro-chapters" role="group" aria-label="${english?'Introduction stages':'Tahap pengenalan'}">${stages.map((stage,index)=>`<button type="button" data-action="intro-stage" data-index="${index}" aria-pressed="${index===0}"><span>0${index+1}</span>${stage.label}</button>`).join('')}</div>
- <div class="intro-bottom"><div class="intro-controls"><button type="button" data-action="intro-prev" aria-label="${english?'Previous stage':'Tahap sebelumnya'}">←</button><button type="button" class="intro-play-button" data-action="intro-play" aria-pressed="false">${english?'Play tour':'Putar tour'}</button><button type="button" data-action="intro-next" aria-label="${english?'Next stage':'Tahap berikutnya'}">→</button><button type="button" data-action="intro-replay">${english?'Replay':'Ulangi'}</button></div><small>${english?'Guided feature tour — under 3 min — pausable':'Tour fitur — kurang dari 3 menit — bisa dijeda'}</small></div>
+ <div class="intro-bottom"><div class="intro-controls"><button type="button" data-action="intro-prev" aria-label="${english?'Previous stage':'Tahap sebelumnya'}">←</button><button type="button" class="intro-play-button" data-action="intro-play" aria-pressed="false">${english?'Play tour':'Putar tour'}</button><button type="button" data-action="intro-next" aria-label="${english?'Next stage':'Tahap berikutnya'}">→</button><button type="button" data-action="intro-replay">${english?'Replay':'Ulangi'}</button></div><small>${english?'Guided feature tour under 3 min pausable':'Tour fitur kurang dari 3 menit bisa dijeda'}</small></div>
  </section><div id="intro-end" tabindex="-1"></div>`;}
 
 
@@ -1714,7 +1714,7 @@ function renderOverview(){
  const en=getLanguage()==='en';
  return `<section class="mc-hero">
   <div class="mc-hero-copy">
-   <div class="mc-eyebrow"><span class="mc-live-dot"></span> <a href="./assets/jakarta/index.html" style="color:inherit">SIMPUL JAKARTA ↗</a> — LAB FATMAWATI</div>
+   <div class="mc-eyebrow"><span class="mc-live-dot"></span> <a href="./assets/jakarta/index.html" style="color:inherit">SIMPUL JAKARTA ↗</a> LAB FATMAWATI</div>
    <h1>${en?'One pickup. Limited space. <em>How can a queue form?</em>':'Satu titik jemput. Ruang terbatas. <em>Dari mana antrean bermula?</em>'}</h1>
    <p>${en?'Follow the story in 48 seconds: pickup demand, stopping, potential obstruction, then A0/A1/A2 alternatives. Explore the 3D model and see what still needs field evidence.':'Ikuti ceritanya dalam 48 detik: kebutuhan jemput, kendaraan berhenti, potensi hambatan, lalu alternatif A0/A1/A2. Jelajahi model 3D dan lihat apa yang masih harus dibuktikan di lapangan.'}</p>
    <div class="mc-actions">
@@ -2074,7 +2074,7 @@ function renderNavigation(active,expanded=''){
     </div>`;
   }).join('');
   const english=getLanguage()==='en';
-  return `<div class="nav-search">${icon('search',16)}<input id="simpul-nav-search" type="search" autocomplete="off" placeholder="${english?'Search pages... (/)':'Cari halaman... (/)' }" aria-label="${english?'Search SIMPUL pages':'Cari halaman SIMPUL'}"/></div>
+  return `<div class="nav-search">${icon('search',16)}<input id="simpul-nav-search" type="search" autocomplete="off" placeholder="${english?'Search pages...':'Cari halaman...' }" aria-label="${english?'Search SIMPUL pages':'Cari halaman SIMPUL'}"/></div>
     <div class="nav-items"><div class="nav-label" data-nav-core-heading>${english?'PRIMARY FLOW':'ALUR UTAMA'}</div><div class="nav-core">${core}</div>
     <div class="nav-label nav-label-secondary" data-nav-tools-heading>${english?'TOOLS':'ALAT'}</div><div class="nav-tools">${tools}</div>
     <!-- Advanced pages live in Pengaturan; they are rendered here only so sidebar search can find them. -->
@@ -4695,13 +4695,13 @@ function translatePhrase(text,lang=getLanguage()){
 // Apply display typography after translation so phrase keys and stored values stay intact.
 function displayCopy(value,lang){
   const text=translatePhrase(value,lang);
-  if(!/[·|;/]/.test(text) || /https?:\/\/|\/api\/|[\\]\w/.test(text))return text;
+  if(!/[·|;—/]/.test(text) || /https?:\/\/|\/api\/|[\\]\w/.test(text))return text;
   return text.replace(/\bkm\/[jh]\b/gi,lang==='id'?'km per jam':'km per hour')
-    .replace(/\s*[·|]\s*/g,' — ')
+    .replace(/\s*[·|—]\s*/g,' ')
     .replace(/;\s*/g,'. ')
     .replace(/(\d)\s*\/\s*(?=\d)/g,lang==='id'?'$1 dari ':'$1 of ')
     .replace(/(\w)\s*\/\s*(jam|menit|detik|j|h|hr|min|s|hour|day|km|hari|tahun|vehicle|kendaraan)\b/gi,'$1 per $2')
-    .replace(/\s*\/\s*/g,' — ');
+    .replace(/\s*\/\s*/g,' ');
 }
 
 function i18nText(node,lang){
@@ -6291,7 +6291,7 @@ function syncIntro(){
  const stages=getIntroStages(),stage=stages[introIndex];
  panel.dataset.introStage=String(introIndex);
  panel.classList.toggle('intro-playing',introPlaying);
- panel.querySelector('#intro-count').textContent=`0${introIndex+1} — 04 — ${stage.label.toUpperCase()}`;
+ panel.querySelector('#intro-count').textContent=`0${introIndex+1} 04 ${stage.label.toUpperCase()}`;
  panel.querySelector('#intro-title').textContent=stage.title;
  panel.querySelector('#intro-description').textContent=stage.text;
  const destination=panel.querySelector('#intro-destination');

@@ -24,7 +24,7 @@ export function renderOverview(){
  const en=getLanguage()==='en';
  return `<section class="mc-hero">
   <div class="mc-hero-copy">
-   <div class="mc-eyebrow"><span class="mc-live-dot"></span> <a href="./assets/jakarta/index.html" style="color:inherit">SIMPUL JAKARTA ↗</a> — LAB FATMAWATI</div>
+   <div class="mc-eyebrow"><span class="mc-live-dot"></span> <a href="./assets/jakarta/index.html" style="color:inherit">SIMPUL JAKARTA ↗</a> LAB FATMAWATI</div>
    <h1>${en?'One pickup. Limited space. <em>How can a queue form?</em>':'Satu titik jemput. Ruang terbatas. <em>Dari mana antrean bermula?</em>'}</h1>
    <p>${en?'Follow the story in 48 seconds: pickup demand, stopping, potential obstruction, then A0/A1/A2 alternatives. Explore the 3D model and see what still needs field evidence.':'Ikuti ceritanya dalam 48 detik: kebutuhan jemput, kendaraan berhenti, potensi hambatan, lalu alternatif A0/A1/A2. Jelajahi model 3D dan lihat apa yang masih harus dibuktikan di lapangan.'}</p>
    <div class="mc-actions">
