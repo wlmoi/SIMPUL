@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 @pytest.mark.parametrize('width,reduced', [(1440, False), (390, True)])
 def test_guided_demo_controls_and_evidence(width, reduced):
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=['--no-sandbox'])
+        browser = p.chromium.launch(headless=True, args=['--no-sandbox', '--disable-accelerated-2d-canvas'])
         page = browser.new_page(viewport={'width': width, 'height': 1000 if width > 600 else 844}, reduced_motion='reduce' if reduced else 'no-preference', has_touch=width < 600, is_mobile=width < 600)
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -39,7 +39,7 @@ def test_guided_demo_controls_and_evidence(width, reduced):
             assert float(result.inner_text()) >= 0
         assert not page.evaluate('document.documentElement.scrollWidth > window.innerWidth')
         page.locator('[data-action="home-demo-replay"]').click()
-        expect(page.locator('[data-demo-count]')).to_contain_text('01 / 06')
+        expect(page.locator('[data-demo-count]')).to_have_text('01 of 06 — A0')
         # Full autoplay under reduced motion uses static chapter snapshots.
         if reduced:
             canvas = page.locator('[data-home-canvas]')

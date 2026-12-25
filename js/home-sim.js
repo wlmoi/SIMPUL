@@ -197,7 +197,7 @@ export function activateHomeSim(root){
       const free=hs.root.dataset.cameraFree==='true';
       const focus=pickFocus(stage);
       if(!free){flyCamera(stage,focus,reduced?1:dt);}
-      if(hs.dirty||live||(!free&&hs.story.started)){
+      if(hs.dirty||live||(!reduced&&!free&&hs.story.started)){
        const dynamic=buildDynamicScene(hs.sim);
        const queuedView=stage.follow==='queued';
        const byId=new Map(hs.sim.vehicles.map(x=>[x.id,x]));
