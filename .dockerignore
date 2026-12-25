@@ -7,3 +7,9 @@ __pycache__/
 node_modules/
 docs/*.png
 tests/
+
+.env
+.env.*
+.venv/
+POC API Access*.pdf
+tmp/

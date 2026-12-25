@@ -10,7 +10,7 @@ Backend: FastAPI, same-origin `http://localhost:8888`. Swagger UI: `/docs`. Requ
 | GET | `/api/geo/nearby?lat=-6.29&lon=106.79` | OSM points (bus stops, subway entrances, parking) | No | Bounded radius 450 m, OSM output <=35 |
 | GET | `/api/context/weather?lat=-6.29&lon=106.79` | Open-Meteo contextual weather | No | Latitude/longitude bounds |
 | GET | `/api/traffic/live?lat=-6.29&lon=106.79` | TomTom flow on nearest road | `TOMTOM_API_KEY` | Coordinates and upstream schema |
-| POST | `/api/ai/insights` | Gemini report from manual observation aggregates | `GEMINI_API_KEY` | Pydantic bounded fields; structured JSON |
+| POST | `/api/ai/insights` | Gemini or iForteAI report from manual observation aggregates | `GEMINI_API_KEY` | Pydantic bounded fields; structured JSON |
 | POST | `/api/observations/sync` | Persist manual observations, idempotent by ID | No (local demo only) | Batch ≤500; field validation |
 | GET | `/api/observations` | Retrieve up to 3,000 stored events | No (local demo only) | Stored local records |
 | GET | `/api/observations/summary` | Aggregate server observations | No | Deterministic counts |
@@ -69,7 +69,7 @@ Records with `source: "demo"` are rejected by the server. Repeated IDs are ignor
 }
 ```
 
-The application aggregates **manual events only** in the browser, excludes free-text notes and visual evidence, and sends that aggregate to the FastAPI backend. The server uses Gemini's JSON response mode. The output is a hypothesis requiring human review, not validation or official approval.
+The application aggregates **manual events only** in the browser, excludes free-text notes and visual evidence, and sends that aggregate to the FastAPI backend. For iForteAI, follow the [local POC setup](../README.md). Missing configuration returns 503, throttling returns 429 and invalid responses return 502. The default server uses Gemini's JSON response mode. The output is a hypothesis requiring human review, not validation or official approval.
 
 ## External provider implementation contracts
 

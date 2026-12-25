@@ -1,0 +1,6 @@
+
+.env
+.env.*
+.venv/
+POC API Access*.pdf
+tmp/

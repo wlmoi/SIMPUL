@@ -219,7 +219,7 @@ async function connectedAction(action,el){
       for(const e of events){byType[e.type]=(byType[e.type]||0)+1;byZone[e.zone]=(byZone[e.zone]||0)+1;sum+=Number(e.duration)||0;}
       const result=await apiRequest('/api/ai/insights',{method:'POST',body:{count:events.length,meanDwellSec:sum/events.length,byType,byZone},timeout:45000});
       updateState(s=>({...s,aiInsights:{...result,createdAt:nowIso(),sourceEvents:events.length}}));
-      toast('Analisis Gemini diterima; tetap membutuhkan peninjauan manusia');return;
+      toast('Analisis SI diterima; tetap membutuhkan peninjauan manusia');return;
     }
   }catch(e){toast(e.message||'API gagal diproses');console.error('SIMPUL API',e)}
 }

@@ -18,6 +18,7 @@ def integrations():
     return {'geo':{'enabled':True,'provider':'Nominatim / OSM','note':'Manual search; ≤1 request/s; prototyping only'},
        'nearby':{'enabled':True,'provider':'Overpass / OSM','note':'On-demand OSM objects; no live vehicle count'},
        'weather':{'enabled':True,'provider':'Open-Meteo','note':'Context data, not congestion; check commercial terms'},
+       'iforte':{'enabled':providers.poc_ready(),'provider':'iForteAI','note':'Qwen POC, token sesi wajib'},
        'gemini':{'enabled':bool(os.getenv('GEMINI_API_KEY')),'provider':'Google Gemini','note':'Requires server-side GEMINI_API_KEY'},
        'traffic':{'enabled':bool(os.getenv('TOMTOM_API_KEY')),'provider':'TomTom Traffic Flow','note':'Optional API key; nearest-road speed, not stopping event counts'},
        'storage':{'enabled':True,'provider':'SQLite','note':'Development-only, no authentication'},
@@ -50,6 +51,11 @@ def live_traffic(lat:float=Query(ge=-90,le=90),lon:float=Query(ge=-180,le=180)):
 
 @router.post('/ai/insights')
 def ai_insights(aggregate:AIInput):
+    selected = os.getenv('SIMPUL_AI_PROVIDER', 'gemini')
+    if selected == 'iforte':
+        return providers.poc_insights(aggregate.model_dump())
+    if selected != 'gemini':
+        raise HTTPException(503, 'Penyedia SI tidak tersedia.')
     return providers.gemini_insights(aggregate.model_dump())
 
 @router.post('/observations/sync')

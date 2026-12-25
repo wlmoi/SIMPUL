@@ -65,7 +65,8 @@ def _mutation_limit(request: Request) -> bool:
         bucket = _recent[key]
         while bucket and bucket[0] <= now - _WINDOW_SECONDS:
             bucket.popleft()
-        if len(bucket) >= _MAX_MUTATIONS:
+        limit = 60 if request.url.path == '/api/ai/insights' else _MAX_MUTATIONS
+        if len(bucket) >= limit:
             return True
         bucket.append(now)
     return False

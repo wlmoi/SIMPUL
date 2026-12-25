@@ -216,14 +216,15 @@
     },
     {
       "id": "ai-insights",
-      "purpose": "Optional Gemini interpretation of aggregated observations, no autonomous intervention",
+      "purpose": "Optional iForteAI or Gemini interpretation of aggregated observations, no autonomous intervention",
       "source": [
         "js/views/insights.js",
         "server/providers.py",
         "server/extra_routes.py"
       ],
       "tests": [
-        "tests/test_api.py"
+        "tests/test_api.py",
+        "tests/test_poc.py"
       ],
       "interfaces": [
         "/api/ai/insights"

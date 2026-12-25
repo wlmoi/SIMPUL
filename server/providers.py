@@ -9,6 +9,9 @@ import os
 import threading
 import time
 from datetime import datetime, timezone
+from threading import BoundedSemaphore
+from urllib.request import HTTPRedirectHandler, build_opener
+from pydantic import BaseModel, Field
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -143,3 +146,63 @@ def tomtom_flow(lat:float,lon:float):
        'confidence':seg.get('confidence'),
        'roadClosure':seg.get('roadClosure'),
        'note':'Segmen jalan terdekat dari titik koordinat, bukan hitungan kendaraan jemput atau hasil simulasi SUMO.'}
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+class _Insight(BaseModel, extra="forbid", strict=True):
+    summary: str = Field(min_length=1, max_length=3000)
+    findings: list[str] = Field(max_length=12)
+    limitations: list[str] = Field(max_length=12)
+    nextSteps: list[str] = Field(max_length=12)
+
+
+_slots = BoundedSemaphore(8)
+
+
+def poc_ready():
+    return (os.getenv("SIMPUL_AI_PROVIDER") == "iforte"
+            and bool(os.getenv("LLM_API_KEY", "").strip())
+            and bool(os.getenv("SIMPUL_API_TOKEN", "").strip()))
+
+
+def poc_insights(data):
+    if not poc_ready():
+        raise HTTPException(503, "Konfigurasi iForteAI belum lengkap.")
+    # Never forward user-defined labels, notes or zone names.
+    stats = {k: data[k] for k in ("count", "meanDwellSec")}
+    stats["byType"] = {k: v for k, v in data["byType"].items()
+                       if k in ("Jemput", "Turun", "Menunggu") and 0 <= v <= data["count"]}
+    model = "qwen4-35b-a3b"
+    body = {"model": model, "max_tokens": 1500, "stream": False, "messages": [
+        {"role": "system", "content": "Ringkas agregat observasi manual dalam bahasa Indonesia. "
+         "Kategori dapat parsial. Jangan simpulkan kausalitas atau pelanggaran. "
+         "Kembalikan JSON saja dengan summary (string), findings, limitations, nextSteps (array string)."},
+        {"role": "user", "content": json.dumps(stats)}]}
+    key = os.environ["LLM_API_KEY"].strip()
+    req = Request("https://llm.iforteai.app/v1/chat/completions", data=json.dumps(body).encode(),
+                  headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    if not _slots.acquire(blocking=False):
+        raise HTTPException(429, "Kapasitas SI penuh.")
+    try:
+        with build_opener(_NoRedirect()).open(req, timeout=35) as response:
+            raw = response.read(65537)
+        if len(raw) > 65536:
+            raise ValueError()
+        content = json.loads(raw)["choices"][0]["message"]["content"]
+        result = _Insight.model_validate_json(content).model_dump()
+        if key in json.dumps(result, ensure_ascii=False):
+            raise ValueError()
+    except HTTPError as exc:
+        if exc.code == 429:
+            raise HTTPException(429, "Kuota SI sementara tercapai.") from None
+        raise HTTPException(502, "Layanan SI menolak permintaan.") from None
+    except (OSError, ValueError, TypeError, IndexError, KeyError, RecursionError):
+        raise HTTPException(502, "Layanan SI gagal atau respons tidak valid.") from None
+    finally:
+        _slots.release()
+    return {"provider": "iForteAI", "model": model, "verified": False,
+            "dataType": "manual observation aggregates", "result": result}

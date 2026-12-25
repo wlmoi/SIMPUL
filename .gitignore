@@ -21,3 +21,10 @@ dist/
 # Local deployment archives, hardware snapshots, funding documents and QA scratch files
 /output/
 /tmp/
+
+.env
+.env.*
+.venv/
+POC API Access*.pdf
+tmp/
+!.env.example
