@@ -7,7 +7,9 @@ Di sekitar MRT Fatmawati, di mana kendaraan berhenti dan bagaimana perubahan tit
 
 [Demo web](https://simpul-interactive.vercel.app/) · [Panduan API](docs/API_REFERENCE.md) · [Rekap Bu Irani](docs/SI_BRIDGES_BU_IRANI_RECAP.md) · [Panduan kontributor](AGENTS.md)
 
-![Tampilan ringkasan SIMPUL](docs/web_desktop_overview.png)
+![Simulasi sintetis di MRT Fatmawati. A0 memperlihatkan penjemput di lajur, A1 menguji ruang jemput khusus, dan A2 menguji durasi berhenti sebelum evaluasi manusia.](docs/simpul-demo.gif)
+
+[Lihat tampilan aplikasi tanpa animasi](docs/web_desktop_overview.png)
 
 ## Coba alur lengkap
 
@@ -50,6 +52,8 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"
 Kunci penyedia hanya untuk server. Simpan PDF akses di luar repo. Gunakan satu proses untuk evaluasi lokal. Token bersama belum menyediakan akun atau hak akses per pengguna. Jangan membuka server ini ke internet. Versi statis Vercel hanya menyajikan frontend. Gemini tetap menjadi opsi bawaan tanpa konfigurasi iForteAI.
 
 ## Struktur dan verifikasi
+
+Sebelum berkontribusi, baca [panduan kerja dan format commit](AGENTS.md#commit-conventions) serta [peta modul](config/module-catalog.json). Gunakan satu commit per tujuan, misalnya `feat(simulation): add scenario comparison`, `fix(api): reject invalid responses`, atau `chore(ci): update test runner`.
 
 | Lokasi | Fungsi |
 | --- | --- |

@@ -71,6 +71,23 @@ For additional tests, use catalog `modules[].tests` and [`tests/AGENTS.md`](test
 
 ## 7. Response protocol
 
+### Commit conventions
+
+These rules apply to human and AI-assisted changes. Before editing, read the README, applicable nested instructions, and the relevant module catalog entry. Check `git status -sb`, inspect staged and unstaged changes, and review recent commits for the affected paths. Trace the affected flow from its entry point through dependencies to tests. For product decisions, consult [the team register](docs/SIMPUL_CONTEXT_AND_FEEDBACK_REGISTER.md) and [Bu Irani's recap](docs/SI_BRIDGES_BU_IRANI_RECAP.md). Distinguish historical proposals from the current scope in section 1. Flag missing evidence or conflicting requirements explicitly.
+
+Use `type(scope): imperative summary` for new commits. Scope is optional. Choose the type by the purpose of the change, regardless of authorship.
+
+| Type | Use |
+| --- | --- |
+| `feat` | New user-facing capability |
+| `fix` | Correct an existing defect |
+| `docs` | Documentation, guides or README media |
+| `test` | Test coverage or fixtures |
+| `refactor` | Restructure code while preserving behavior |
+| `chore` | Repository maintenance or tooling |
+
+Keep each commit focused. Stage intended paths explicitly, review `git diff --cached` and run `git diff --cached --check`. Exclude credentials, private access documents and local configuration. Record the reason, verification and remaining limitations in the commit body or review notes. Preserve existing history.
+
 - Commit attribution: preserve human authors; do not add AI assistant `Co-authored-by` trailers or assistant session links to commit messages.
 
 Conclude each coding task with: **changed files, implemented functionality, commands executed, observed pass/fail/skip counts, remaining limitations, configuration needed and next acceptance gate.** Do not report imagined test results.
