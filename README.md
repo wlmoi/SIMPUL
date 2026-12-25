@@ -70,10 +70,10 @@ Sebelum berkontribusi, baca [panduan kerja dan format commit](AGENTS.md#commit-c
 
 | Lokasi | Fungsi |
 | --- | --- |
-| [js](js/) | Antarmuka, penyimpanan browser dan simulasi |
-| [server](server/) | FastAPI, validasi, SQLite dan koneksi penyedia |
-| [tests](tests/) dan [tools](tools/) | Pengujian, build standalone dan pemeriksaan web |
-| [FPGA](FPGA/) | Eksperimen terpisah dari aplikasi web |
+| [js](js/app.js) | Antarmuka, penyimpanan browser dan simulasi |
+| [server](server/app.py) | FastAPI, validasi, SQLite dan koneksi penyedia |
+| [tests](tests/AGENTS.md) dan [tools](tools/build_web.mjs) | Pengujian, build standalone dan pemeriksaan web |
+| [FPGA](FPGA/README.md) | Eksperimen terpisah dari aplikasi web |
 | [Register tim](docs/SIMPUL_CONTEXT_AND_FEEDBACK_REGISTER.md) | Riwayat masukan dan asumsi untuk dikonfirmasi |
 
 Dengan Node.js 20+ dan Python aktif, jalankan dari root repo.
