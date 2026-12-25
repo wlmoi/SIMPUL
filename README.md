@@ -5,7 +5,7 @@ iSeeDesignITB · Institut Teknologi Bandung · SI Bridges Indonesia 2026
 
 Di sekitar MRT Fatmawati, di mana kendaraan berhenti dan bagaimana perubahan titik jemput bisa diuji? SIMPUL membantu tim membaca pola berhenti, membandingkan skenario, lalu meninjau hasil sebelum mengambil keputusan.
 
-[Demo web](https://simpul-interactive.vercel.app/) · [Panduan API](docs/API_REFERENCE.md) · [Rekap Bu Irani](docs/SI_BRIDGES_BU_IRANI_RECAP.md) · [Panduan kontributor](AGENTS.md)
+[Tim](#about-the-creators) · [AMD FPGA](#amd-fpga-chip-design) · [Demo web](https://simpul-interactive.vercel.app/) · [Panduan API](docs/API_REFERENCE.md) · [Rekap Bu Irani](docs/SI_BRIDGES_BU_IRANI_RECAP.md) · [Panduan kontributor](AGENTS.md)
 
 ![Simulasi sintetis di MRT Fatmawati. A0 memperlihatkan penjemput di lajur, A1 menguji ruang jemput khusus, dan A2 menguji durasi berhenti sebelum evaluasi manusia.](docs/simpul-demo.gif)
 
@@ -23,6 +23,19 @@ Buka `SIMPUL_Standalone.html` langsung di browser untuk demo tanpa instalasi. Gu
 | 4. Evaluasi | Periksa keterbatasan dan tentukan data lapangan yang masih dibutuhkan. | Usulan uji lapangan |
 
 Demo CCTV dan jaringan simulasi bersifat sintetis. Hasilnya belum membuktikan dampak di Fatmawati. Data demo tidak dikirim ke layanan SI. Pada instalasi baru, analisis eksternal belum bisa dijalankan sampai tersedia observasi manual berizin.
+
+## AMD FPGA Chip Design
+
+Pada **AMD Kria KR260**, tim menguji akselerator MeshGraphNet di FPGA XCK26. Firmware PicoRV32 mengendalikan akselerator. Tim membaca 16 keluaran melalui JTAG dan mencocokkannya dengan model referensi Python.
+
+| Pengujian perangkat | Hasil | Arti |
+| --- | --- | --- |
+| Satu inferensi tanpa jeda | **16.944 siklus** pada 100 MHz | 169,44 µs untuk beban uji ini |
+| Perbandingan dengan referensi integer | **0 LSB** selisih maksimum | Semua 16 keluaran cocok |
+
+Vivado memperkirakan daya dinamis aktif pada chip turun dari 118 menjadi 116 mW dengan *clock enable*. Daya seluruh papan belum diukur. Eksperimen ini berjalan terpisah dari demo web.
+
+[Desain dan cara menjalankan](FPGA/KR260_MeshGraphNet/README.md) · [Laporan implementasi dan verifikasi](FPGA/KR260_MeshGraphNet/IMPLEMENTATION_STATUS.md)
 
 ## Server lokal dan iForteAI
 
@@ -82,12 +95,31 @@ This repository is intended for **mobility research and operational decision sup
 
 ## About the Creators
 
-SIMPUL is developed by **iSeeDesignITB**, a five-member team from Institut Teknologi Bandung. Team names and responsibilities below are taken from the project's submitted proposal.
+**iSeeDesignITB** · Institut Teknologi Bandung · SI Bridges Indonesia 2026
 
-| Creator | Role in the SIMPUL proposal |
-|:--|:--|
-| **[William Anthony](https://www.linkedin.com/in/wlmoi/)** | Team lead, architecture and integration |
-| Gregorius Yoga Robianto | Full-stack and data pipeline |
-| Bennaya Jonathan R. P. Siagian | User research and pitching |
-| Brian Albar Hadian | System verification and quality |
-| Karol Yangqian Poetracahya | Information systems and traffic simulation |
+<table>
+<tr>
+<td align="center" width="20%" valign="top">
+<a href="https://github.com/wlmoi"><img src="https://github.com/wlmoi.png?size=160" width="80" height="80" alt="William Anthony"/><br/><strong>William Anthony</strong><br/>@wlmoi</a><br/><br/>
+Ketua tim, arsitektur dan integrasi
+</td>
+<td align="center" width="20%" valign="top">
+<a href="https://github.com/BrianHadianSTEI23"><img src="https://avatars.githubusercontent.com/u/140045026?s=160&amp;v=4" width="80" height="80" alt="Brian Albar Hadian"/><br/><strong>Brian Albar Hadian</strong><br/>@BrianHadianSTEI23</a><br/><br/>
+Verifikasi sistem dan mutu
+</td>
+<td align="center" width="20%" valign="top">
+<a href="https://github.com/greg20yoga-ops"><img src="https://avatars.githubusercontent.com/u/301140209?s=160&amp;v=4" width="80" height="80" alt="Gregorius Yoga Robianto"/><br/><strong>Gregorius Yoga Robianto</strong><br/>@greg20yoga-ops</a><br/><br/>
+Aplikasi dan alur data
+</td>
+<td align="center" width="20%" valign="top">
+<a href="https://github.com/karolyangqian"><img src="https://avatars.githubusercontent.com/u/71088489?s=160&amp;v=4" width="80" height="80" alt="Karol Yangqian Poetracahya"/><br/><strong>Karol Yangqian Poetracahya</strong><br/>@karolyangqian</a><br/><br/>
+Sistem informasi dan simulasi lalu lintas
+</td>
+<td align="center" width="20%" valign="top">
+<a href="https://github.com/sundaysiagian"><img src="https://avatars.githubusercontent.com/u/163884564?s=160&amp;v=4" width="80" height="80" alt="Bennaya Jonathan R. P. Siagian"/><br/><strong>Bennaya Jonathan R. P. Siagian</strong><br/>@sundaysiagian</a><br/><br/>
+Riset pengguna dan presentasi
+</td>
+</tr>
+</table>
+
+Peran mengikuti proposal SIMPUL. [William Anthony di LinkedIn](https://www.linkedin.com/in/wlmoi/)
