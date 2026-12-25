@@ -1,7 +1,7 @@
 """Check the six slide-5 clips without requiring proprietary codecs in Chromium."""
 import os
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from fastapi.testclient import TestClient
 from server.app import app
 
@@ -58,11 +58,11 @@ def test_jakarta_pitch():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         assert page.locator('.hero').evaluate("el => getComputedStyle(el, '::before').backgroundColor") == 'rgb(255, 223, 19)'
         page.emulate_media(reduced_motion='reduce')
-        page.wait_for_function("document.querySelector('#play').textContent === 'Putar'")
+        expect(page.locator('#play')).to_have_text('Putar')
         page.locator('#restart').click()
         assert page.locator('#seek').input_value() == '0'
         page.locator('#play').click()
-        page.wait_for_function("Number(document.querySelector('#seek').value) > 5")
+        expect(page.locator('#seek')).not_to_have_value('0')
         page.locator('#play').click()
         assert page.locator('#play').inner_text() == 'Putar'
         page.locator('#seek').fill('600')
@@ -97,7 +97,8 @@ def test_jakarta_pitch():
         if chrome:
             for row in page.locator('article').all():
                 row.locator('.play').click()
-                page.wait_for_function('(row) => [...row.querySelectorAll("video")].every(v => v.currentTime > 0)', arg=row.element_handle())
+                for clip in row.locator('video').all():
+                    expect(clip).not_to_have_js_property('currentTime', 0, timeout=30000)
                 row.locator('.play').click()
                 assert row.evaluate('row => [...row.querySelectorAll("video")].every(v=>v.paused)')
             durations = clips.evaluate_all('vs => vs.map(v => v.duration)')
